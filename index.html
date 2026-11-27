@@ -1,0 +1,1620 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latihan Ujian Bahasa Indonesia Kelas 8 - Muhammad Naufal</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Lora -->
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- jsPDF untuk membuat file PDF vektor yang tajam & anti-kosong -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f4f7f6;
+            color: #1e293b;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+        input, select, textarea {
+            -webkit-user-select: text;
+            user-select: text;
+        }
+        .font-serif-literasi {
+            font-family: 'Lora', serif;
+        }
+        /* Tema Teal-Gold & Orca Slate yang selaras */
+        .bg-theme-pattern {
+            background-color: #0b191e;
+            background-image: 
+                radial-gradient(circle at 12% 20%, rgba(20, 184, 166, 0.16) 0%, transparent 45%),
+                radial-gradient(circle at 88% 80%, rgba(245, 158, 11, 0.14) 0%, transparent 45%),
+                radial-gradient(#134e4a 0.8px, transparent 0.8px);
+            background-size: 100% 100%, 100% 100%, 26px 26px;
+        }
+        .card-glass {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0d9488;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-teal-600 selection:text-white">
+
+    <!-- MODAL PERINGATAN / KONFIRMASI -->
+    <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 text-center shadow-2xl border border-slate-200 animate-fade-in">
+            <div id="modal-icon" class="w-12 h-12 rounded-full bg-slate-100 text-slate-700 flex items-center justify-center mx-auto mb-4">
+                <i data-lucide="info" class="w-6 h-6"></i>
+            </div>
+            <h3 id="modal-title" class="text-lg font-extrabold text-slate-900 mb-2">Informasi</h3>
+            <p id="modal-message" class="text-sm text-slate-600 leading-relaxed mb-6">Pesan informasi.</p>
+            <div id="modal-actions" class="flex items-center justify-center gap-3"></div>
+        </div>
+    </div>
+
+    <!-- Header Dekoratif & Dual Logo (Simbol Buku & Paus Orca) -->
+    <header class="bg-theme-pattern text-white shadow-lg border-b-4 border-amber-400 relative overflow-hidden sticky top-0 z-30">
+        <div class="max-w-5xl mx-auto px-4 py-4 sm:py-5 relative z-10 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex flex-col sm:flex-row items-center gap-3.5 text-center sm:text-left">
+                <!-- Dual Logo Container -->
+                <div class="flex items-center gap-2.5 shrink-0">
+                    <!-- Logo 1: Simbol Buku Literasi -->
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white border-2 border-amber-400 shadow-md overflow-hidden flex items-center justify-center p-1.5" title="Logo Buku Literasi">
+                        <svg viewBox="0 0 100 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="100" height="100" fill="#0b191e"/>
+                            <path d="M50 20 C40 20, 20 25, 10 30 L10 75 C20 70, 40 65, 50 75 C60 65, 80 70, 90 75 L90 30 C80 25, 60 20, 50 20 Z" fill="#0f766e"/>
+                            <path d="M50 20 C60 20, 80 25, 90 30 L90 75 C80 70, 60 65, 50 75 Z" fill="#14b8a6"/>
+                            <line x1="50" y1="20" x2="50" y2="75" stroke="#f59e0b" stroke-width="3"/>
+                            <path d="M25 42 L38 42 M25 50 L38 50 M62 42 L75 42 M62 50 L75 50" stroke="#fef08a" stroke-width="3" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+
+                    <!-- Logo 2: Siluet Paus Orca -->
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white border-2 border-teal-400 shadow-md overflow-hidden flex items-center justify-center p-1.5" title="Logo Paus Orca">
+                        <svg viewBox="0 0 120 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="120" height="100" fill="#ffffff"/>
+                            <path d="M14 78 C24 52, 48 42, 68 44 C64 38, 58 36, 50 36 C56 32, 62 32, 66 33 L62 20 C72 24, 76 32, 78 36 C96 40, 108 52, 110 64 C102 62, 94 58, 88 60 C84 66, 78 70, 72 68 C74 60, 70 52, 58 50 C42 48, 26 60, 14 78 Z" fill="#0f172a"/>
+                            <path d="M40 60 C48 54, 60 55, 66 62 C58 59, 48 59, 40 60 Z" fill="#94a3b8"/>
+                            <ellipse cx="94" cy="54" rx="4.5" ry="2.2" transform="rotate(15 94 54)" fill="#ffffff"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div>
+                    <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-400/20 text-amber-300 border border-amber-400/30 mb-1">
+                        Evaluasi Pembelajaran Kurikulum Merdeka
+                    </span>
+                    <h1 class="text-lg sm:text-xl md:text-2xl font-extrabold tracking-tight text-white">
+                        Latihan Ujian Bahasa Indonesia Kelas 8
+                    </h1>
+                    <p class="text-slate-300 text-xs sm:text-sm font-medium">
+                        oleh <span class="text-amber-300 font-semibold">Muhammad Naufal</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Timer Countdown -->
+            <div id="timer-container" class="hidden bg-slate-900/90 border border-teal-500/40 rounded-2xl px-4 py-2 text-center shrink-0 shadow-inner">
+                <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Sisa Waktu</div>
+                <div id="timer-display" class="text-lg sm:text-xl font-mono font-bold text-teal-300">02:15:00</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- KONTEN UTAMA -->
+    <main class="max-w-5xl w-full mx-auto px-4 py-6 sm:py-10 flex-1">
+
+        <!-- ========================================================= -->
+        <!-- BAGIAN 1: FORMULIR IDENTITAS (LOGIN PESERTA)              -->
+        <!-- ========================================================= -->
+        <section id="login-section" class="max-w-2xl mx-auto animate-fade-in">
+            <div class="card-glass rounded-3xl p-6 sm:p-8 shadow-xl border border-slate-200/80 space-y-6">
+                <div class="border-b border-slate-200 pb-4">
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Data Identitas Peserta Ujian</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                        Silakan lengkapi biodata di bawah ini sebelum mulai mengerjakan 50 soal latihan.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="p-3.5 rounded-2xl bg-teal-50 border border-teal-200 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-teal-700 text-amber-300 flex items-center justify-center shrink-0">
+                            <i data-lucide="clock" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <p class="text-[11px] font-bold uppercase text-teal-700">Alokasi Waktu</p>
+                            <p class="text-sm font-extrabold text-slate-900">2 Jam 35 Menit (155 Menit)</p>
+                        </div>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center shrink-0">
+                            <i data-lucide="book-open-check" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <p class="text-[11px] font-bold uppercase text-amber-800">Jumlah & Tipe Soal</p>
+                            <p class="text-sm font-extrabold text-slate-900">50 Pilihan Ganda Literasi</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                    <p class="text-xs font-bold text-slate-700">Materi Ujian yang Diujikan:</p>
+                    <div class="flex flex-wrap gap-1.5 text-[11px] font-semibold">
+                        <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700">Teks LHO</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700">Iklan, Slogan & Poster</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700">Gagasan Pokok</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700">Deduktif & Induktif</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700">Artikel Ilmiah Populer</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700">Unsur Intrinsik & Fiksi</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700">Kalimat Aktif & Pasif</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700">Fakta & Opini</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700">Makna Kata dalam Teks</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700">Pujian, Kritik, Saran & Serangan</span>
+                    </div>
+                </div>
+
+                <form id="student-form" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Nama Lengkap Siswa <span class="text-rose-600">*</span></label>
+                        <input type="text" id="input-nama" required placeholder="Masukkan nama lengkap Anda..."
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-medium text-slate-900 focus:outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">Kelas <span class="text-rose-600">*</span></label>
+                            <input type="text" id="input-kelas" required placeholder="Contoh: VIII-A"
+                                class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-medium text-slate-900 focus:outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">Nomor Absen <span class="text-rose-600">*</span></label>
+                            <input type="number" id="input-absen" required min="1" max="60" placeholder="Contoh: 12"
+                                class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-medium text-slate-900 focus:outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Asal Sekolah <span class="text-rose-600">*</span></label>
+                        <input type="text" id="input-sekolah" required placeholder="Contoh: SMP Negeri 3 Cilegon"
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-medium text-slate-900 focus:outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Pilih Tanggal Mengerjakan <span class="text-rose-600">*</span></label>
+                        <div class="grid grid-cols-3 gap-2.5">
+                            <select id="select-hari" required class="px-3 py-3 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-800 focus:outline-none focus:border-teal-600 cursor-pointer">
+                                <option value="">Tanggal</option>
+                            </select>
+                            <select id="select-bulan" required class="px-3 py-3 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-800 focus:outline-none focus:border-teal-600 cursor-pointer">
+                                <option value="">Bulan</option>
+                                <option value="Januari">Januari</option>
+                                <option value="Februari">Februari</option>
+                                <option value="Maret">Maret</option>
+                                <option value="April">April</option>
+                                <option value="Mei">Mei</option>
+                                <option value="Juni">Juni</option>
+                                <option value="Juli">Juli</option>
+                                <option value="Agustus">Agustus</option>
+                                <option value="September">September</option>
+                                <option value="Oktober">Oktober</option>
+                                <option value="November">November</option>
+                                <option value="Desember">Desember</option>
+                            </select>
+                            <select id="select-tahun" required class="px-3 py-3 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-800 focus:outline-none focus:border-teal-600 cursor-pointer">
+                                <option value="">Tahun</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-xs text-rose-900 space-y-1">
+                        <p class="font-extrabold text-rose-800 flex items-center gap-1.5">
+                            <i data-lucide="shield-alert" class="w-4 h-4"></i> Sistem Pengawas Kejujuran Aktif:
+                        </p>
+                        <p class="leading-relaxed">
+                            Dilarang keluar tab atau membuka aplikasi lain. 3 kali pelanggaran pertama mengurangi <strong>15 poin</strong>, dan setiap kelipatan pelanggaran selanjutnya akan menambah pengurangan skor.
+                        </p>
+                    </div>
+
+                    <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-sm sm:text-base shadow-lg shadow-teal-700/25 flex items-center justify-center gap-2 transition cursor-pointer">
+                        <span>Mulai Mengerjakan Ujian</span>
+                        <i data-lucide="arrow-right" class="w-5 h-5 text-amber-300"></i>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- BAGIAN 2: AREA PENGERJAAN 50 SOAL                         -->
+        <!-- ========================================================= -->
+        <section id="exam-section" class="hidden space-y-5 animate-fade-in">
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div id="avatar-initials" class="w-10 h-10 rounded-xl bg-teal-700 text-amber-300 font-extrabold flex items-center justify-center text-sm shrink-0">
+                        MN
+                    </div>
+                    <div>
+                        <p id="display-student-name" class="text-sm font-extrabold text-slate-900">Nama Siswa</p>
+                        <p id="display-student-meta" class="text-xs text-slate-500">Kelas • Sekolah</p>
+                    </div>
+                </div>
+
+                <div class="text-xs font-bold text-slate-600 bg-slate-100 px-3.5 py-2 rounded-xl">
+                    Terjawab: <span id="answered-count" class="text-teal-700 font-extrabold">0</span> / 50
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3xl p-5 sm:p-8 shadow-md border border-slate-200 space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-200">
+                    <span class="px-3.5 py-1 rounded-xl bg-teal-700 text-white font-extrabold text-xs sm:text-sm">
+                        Pertanyaan Selanjutnya (<span id="current-q-counter">1</span> / 50)
+                    </span>
+                    <span id="current-q-topic" class="px-3 py-1 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold">
+                        Materi
+                    </span>
+                </div>
+
+                <div id="reading-passage-box" class="hidden p-4 sm:p-5 rounded-2xl bg-slate-50 border-l-4 border-teal-600 space-y-2">
+                    <p class="text-[11px] font-extrabold uppercase tracking-wider text-teal-700 flex items-center gap-1.5">
+                        <i data-lucide="book-open" class="w-4 h-4"></i> Bacalah teks berikut dengan cermat!
+                    </p>
+                    <p id="reading-passage-text" class="font-serif-literasi text-sm sm:text-base text-slate-800 leading-relaxed"></p>
+                </div>
+
+                <div id="question-text" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed whitespace-pre-line"></div>
+                <div id="options-container" class="space-y-3"></div>
+
+                <div class="flex items-center justify-between gap-3 pt-5 border-t border-slate-200">
+                    <button type="button" id="btn-prev" onclick="prevQuestion()" class="px-4 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed text-slate-700 font-bold text-sm flex items-center gap-1.5 transition cursor-pointer">
+                        <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                        <span>Sebelumnya</span>
+                    </button>
+                    <button type="button" id="btn-next" onclick="nextQuestion()" class="px-5 py-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm flex items-center gap-1.5 shadow-md shadow-teal-700/20 transition cursor-pointer">
+                        <span>Selanjutnya</span>
+                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </button>
+                    <button type="button" id="btn-finish" onclick="confirmFinishExam()" class="hidden px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-sm flex items-center gap-1.5 shadow-md shadow-amber-500/25 transition cursor-pointer">
+                        <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                        <span>Selesai & Kumpulkan</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- BAGIAN 3: HASIL AKHIR & INSTRUKSI DI BAWAH NILAI          -->
+        <!-- ========================================================= -->
+        <section id="result-section" class="hidden max-w-3xl mx-auto space-y-6 animate-fade-in">
+            <div class="bg-white rounded-3xl overflow-hidden shadow-xl border border-slate-200">
+                <div class="bg-theme-pattern text-white p-6 sm:p-8 border-b-4 border-amber-400 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-teal-500/20 border border-teal-400/40 text-teal-300 text-[11px] font-bold uppercase tracking-wider mb-2">
+                            Bukti Resmi Hasil Evaluasi
+                        </span>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-white">Latihan Ujian Bahasa Indonesia Kelas 8</h2>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-0.5">oleh <span class="text-amber-300 font-semibold">Muhammad Naufal</span></p>
+                    </div>
+                    <div class="bg-slate-900/90 border-2 border-amber-400 rounded-2xl px-6 py-3 text-center shrink-0">
+                        <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Nilai / Skor Akhir</p>
+                        <p id="res-final-score" class="text-3xl sm:text-4xl font-extrabold text-teal-300">0</p>
+                        <p class="text-[11px] text-slate-400">dari 100 Poin</p>
+                    </div>
+                </div>
+
+                <div class="p-6 sm:p-8 space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                        <div>
+                            <p class="text-xs text-slate-500">Nama Lengkap</p>
+                            <p id="res-nama" class="font-bold text-slate-900">-</p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-500">Kelas / No. Absen</p>
+                            <p id="res-kelas-absen" class="font-bold text-slate-900">-</p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-500">Asal Sekolah</p>
+                            <p id="res-sekolah" class="font-bold text-slate-900">-</p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-500">Tanggal & Durasi Mengerjakan</p>
+                            <p id="res-tanggal-waktu" class="font-bold text-slate-900">-</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-3 text-center">
+                        <div class="p-3.5 rounded-2xl bg-teal-50 border border-teal-200">
+                            <p class="text-xs font-semibold text-teal-800">Benar</p>
+                            <p id="res-benar" class="text-lg font-extrabold text-teal-700 mt-0.5">0 Soal</p>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-rose-50 border border-rose-200">
+                            <p class="text-xs font-semibold text-rose-800">Salah</p>
+                            <p id="res-salah" class="text-lg font-extrabold text-rose-700 mt-0.5">0 Soal</p>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200">
+                            <p class="text-xs font-semibold text-amber-800">Skor Murni</p>
+                            <p id="res-skor-murni" class="text-lg font-extrabold text-amber-700 mt-0.5">0 Poin</p>
+                        </div>
+                    </div>
+
+                    <div id="res-honesty-box" class="p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50/80">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="text-xs font-bold uppercase text-slate-600">Status Kejujuran:</span>
+                            <span id="res-honesty-badge" class="text-xs sm:text-sm font-extrabold px-3.5 py-1 rounded-full bg-emerald-600 text-white">
+                                ANDA JUJUR
+                            </span>
+                        </div>
+                        <p id="res-honesty-reason" class="text-xs sm:text-sm mt-2 leading-relaxed font-semibold text-emerald-800">
+                            Keterangan: Peserta mengerjakan seluruh soal dengan jujur.
+                        </p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-[#0b191e] text-white border-l-4 border-amber-400">
+                        <p class="text-xs font-bold uppercase tracking-wider text-amber-300 mb-1.5">Pesan Motivasi Belajar</p>
+                        <p class="italic text-xs sm:text-sm text-slate-200 leading-relaxed">
+                            "Pendidikan adalah paspor menuju masa depan, karena hari esok dimiliki oleh mereka yang mempersiapkannya hari ini. Teruslah membaca, berlatih, dan menjaga kejujuran dalam setiap proses belajarmu, karena karakter mulia jauh lebih berharga daripada sekadar angka!"
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Petunjuk & Tombol Aksi Langsung di Bawah Skor -->
+            <div class="bg-amber-50 border-2 border-amber-400 rounded-3xl p-5 sm:p-6 shadow-md space-y-4">
+                <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-amber-400/30 text-amber-900 flex items-center justify-center shrink-0 mt-0.5">
+                        <i data-lucide="alert-circle" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-extrabold text-amber-950">⚠️ INSTRUKSI WAJIB BAGI PESERTA!</h3>
+                        <p class="text-xs sm:text-sm text-amber-900 leading-relaxed mt-1">
+                            Sebelum meninggalkan halaman ini, Anda <strong>wajib</strong> melakukan langkah-langkah berikut:
+                        </p>
+                        <ol class="list-decimal list-inside text-xs sm:text-sm text-amber-950 font-semibold space-y-1 mt-1.5">
+                            <li>Klik tombol <span class="text-teal-800 underline">"Salin Teks Laporan (WhatsApp)"</span> atau <span class="text-slate-900 underline">"Download Bukti Pengerjaan (PDF)"</span>.</li>
+                            <li>Kirimkan bukti pengerjaan tersebut ke <strong>Grup WhatsApp Kelas</strong> Anda sebagai bukti kehadiran dan nilai ujian.</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                    <button type="button" onclick="copyWhatsAppReport()" class="py-3.5 px-5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm shadow-lg shadow-teal-700/20 flex items-center justify-center gap-2 transition cursor-pointer">
+                        <i data-lucide="copy" class="w-4 h-4 text-amber-300"></i>
+                        <span>Salin Teks Laporan (WhatsApp)</span>
+                    </button>
+                    <button type="button" onclick="downloadPDFProof()" class="py-3.5 px-5 rounded-xl bg-[#0b191e] hover:bg-slate-800 text-white font-bold text-sm shadow-lg shadow-slate-900/20 flex items-center justify-center gap-2 transition cursor-pointer">
+                        <i data-lucide="file-down" class="w-4 h-4 text-amber-400"></i>
+                        <span>Download Bukti Pengerjaan (PDF)</span>
+                    </button>
+                </div>
+
+                <div class="pt-2">
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Pratinjau Format Laporan WhatsApp (Siap Kirim ke Grup WA):</label>
+                    <textarea id="wa-preview-text" readonly rows="9" class="w-full p-3.5 rounded-xl bg-white border border-slate-300 text-xs font-mono text-slate-800 focus:outline-none"></textarea>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-slate-200 space-y-5">
+                <div class="flex items-center justify-between border-b border-slate-200 pb-4">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900">Evaluasi & Kunci Jawaban</h3>
+                        <p class="text-xs text-slate-500">Periksa kembali jawaban Anda untuk bahan belajar mandiri.</p>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200 text-xs font-bold">50 Soal</span>
+                </div>
+                <div id="review-answers-list" class="space-y-4"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-[#0b191e] text-slate-400 py-5 px-4 text-center text-xs border-t border-teal-900/60">
+        <p>&copy; <span id="footer-year"></span> Latihan Ujian Bahasa Indonesia Kelas 8 &bull; Disusun oleh <span class="text-amber-300 font-semibold">Muhammad Naufal</span></p>
+    </footer>
+
+    <textarea id="clipboard-helper" class="fixed -top-96 left-0 opacity-0"></textarea>
+
+    <script>
+        // =========================================================================
+        // PANDUAN GOOGLE SPREADSHEET (APPS SCRIPT WEB APP URL)
+        // =========================================================================
+        // Ganti string di bawah ini dengan URL Web App Apps Script Anda yang berakhiran /exec
+        // Contoh: const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz.../exec";
+        const GOOGLE_SCRIPT_URL = ""; 
+
+        const questionsData = [
+            {
+                topic: "Teks Laporan Hasil Observasi",
+                passage: "Terumbu karang merupakan ekosistem bawah laut yang dibangun oleh penghasil kapur utama, terutama karang batu. Ekosistem ini umumnya tumbuh subur di perairan tropis yang jernih dan hangat. Selain menjadi habitat bagi ribuan spesies ikan, terumbu karang berfungsi sebagai pemecah gelombang alami yang melindungi pantai dari abrasi.",
+                question: "Berdasarkan struktur teks Laporan Hasil Observasi (LHO), kutipan paragraf di atas termasuk ke dalam bagian...",
+                options: [
+                    "Deskripsi bagian karena merinci ukuran setiap jenis karang",
+                    "Pernyataan umum (definisi umum) karena berisi pengertian dan gambaran umum objek",
+                    "Argumentasi penutup karena mengajak pembaca menjaga laut",
+                    "Orientasi cerita karena mengenalkan tokoh dan latar tempat"
+                ],
+                answer: 1
+            },
+            {
+                topic: "Teks Laporan Hasil Observasi",
+                passage: null,
+                question: "Berikut ini yang merupakan ciri-ciri utama dari teks Laporan Hasil Observasi (LHO) adalah...",
+                options: [
+                    "Bersifat subjektif, menggunakan bahasa kiasan, dan memuat kisah rekaan penulis",
+                    "Disusun berdasarkan fakta lapangan, bersifat objektif, dan tidak memihak",
+                    "Berisi ajakan untuk membeli suatu produk unggulan kepada masyarakat luas",
+                    "Menggunakan alur maju-mundur serta memuat konflik antartokoh"
+                ],
+                answer: 1
+            },
+            {
+                topic: "Teks Laporan Hasil Observasi",
+                passage: "Kucing domestik (Felis catus) memiliki indra pendengaran yang sangat tajam. Pada bagian telapak kakinya terdapat bantalan lembut yang berfungsi meredam suara langkah saat berjalan.",
+                question: "Contoh kalimat deskripsi bagian dalam teks Laporan Hasil Observasi ditunjukkan oleh pernyataan...",
+                options: [
+                    "Kucing adalah hewan mamalia karnivora yang sering dipelihara manusia.",
+                    "Pada bagian telapak kakinya terdapat bantalan lembut yang meredam suara langkah.",
+                    "Menurut saya, kucing anggora merupakan hewan peliharaan paling menggemaskan.",
+                    "Kucing dapat membantu manusia mengusir hama tikus di lingkungan rumah."
+                ],
+                answer: 1
+            },
+            {
+                topic: "Teks Laporan Hasil Observasi",
+                passage: null,
+                question: "Pengertian yang paling tepat mengenai teks Laporan Hasil Observasi adalah...",
+                options: [
+                    "Teks yang berisi langkah-langkah membuat sesuatu secara berurutan.",
+                    "Teks yang menghadirkan informasi tentang suatu objek atau situasi setelah diadakan pengamatan secara sistematis.",
+                    "Teks yang menceritakan kembali pengalaman pribadi penulis di masa lampau.",
+                    "Teks yang berisi perdebatan dua pihak mengenai suatu isu hangat."
+                ],
+                answer: 1
+            },
+            {
+                topic: "Teks Laporan Hasil Observasi",
+                passage: "Lidah buaya (Aloe vera) memiliki daun tebal berdaging dengan tepi bergerigi kecil. Masyarakat sering memanfaatkan gel bening di dalam daunnya untuk meredakan luka bakar ringan serta menyuburkan rambut.",
+                question: "Unsur struktur teks LHO yang tampak pada kalimat kedua paragraf di atas adalah...",
+                options: [
+                    "Definisi umum",
+                    "Deskripsi manfaat",
+                    "Klasifikasi jenis",
+                    "Identifikasi masalah"
+                ],
+                answer: 1
+            },
+            {
+                topic: "Teks Laporan Hasil Observasi",
+                passage: "Pohon kelapa (Cocos nucifera) adalah tumbuhan palma yang semua bagiannya dapat dimanfaatkan oleh manusia, mulai dari akar, batang, daun, hingga buahnya.",
+                question: "Kalimat tersebut dalam struktur teks LHO berfungsi sebagai...",
+                options: [
+                    "Pernyataan umum pengenalan pohon kelapa",
+                    "Deskripsi manfaat seluruh bagian pohon kelapa",
+                    "Kritik pedas terhadap penebangan pohon",
+                    "Simpulan akhir sebuah cerita fiksi"
+                ],
+                answer: 0
+            },
+            {
+                topic: "Iklan, Slogan, dan Poster",
+                passage: null,
+                question: "Perhatikan pernyataan berikut:\n1) Mengutamakan unsur kata-kata yang singkat, padat, dan menarik.\n2) Biasanya dijadikan semboyan suatu organisasi atau kampanye.\n3) Tidak selalu disertai gambar maupun suara.\nCiri-ciri di atas merupakan karakteristik dari...",
+                options: [
+                    "Iklan niaga",
+                    "Slogan",
+                    "Poster komersial",
+                    "Pengumuman resmi"
+                ],
+                answer: 1
+            },
+            {
+                topic: "Iklan, Slogan, dan Poster",
+                passage: null,
+                question: "Unsur-unsur pembentuk iklan audiovisual (seperti iklan di televisi atau video digital) yang membedakannya dengan poster cetak adalah adanya unsur...",
+                options: [
+                    "Kalimat persuasif dan nama produk",
+                    "Perpaduan warna huruf yang mencolok",
+                    "Gerak (animasi/video) dan suara (audio)",
+                    "Informasi keunggulan barang atau jasa"
+                ],
+                answer: 2
+            },
+            {
+                topic: "Iklan, Slogan, dan Poster",
+                passage: "Gunakan helm berstandar SNI setiap kali berkendara sepeda motor. Keselamatan Anda di jalan raya adalah harapan keluarga yang menanti di rumah.",
+                question: "Berdasarkan tujuannya, contoh teks di atas termasuk jenis iklan...",
+                options: [
+                    "Iklan penawaran produk niaga",
+                    "Iklan layanan masyarakat",
+                    "Iklan permintaan lowongan kerja",
+                    "Iklan pemberitahuan duka cita"
+                ],
+                answer: 1
+            },
+            {
+                topic: "Iklan, Slogan, dan Poster",
+                passage: null,
+                question: "Pengertian poster yang tepat adalah...",
+                options: [
+                    "Plakat yang dipasang di tempat umum berupa pengumuman atau iklan dengan perpaduan gambar dan kata-kata yang mencolok.",
+                    "Perkataan atau kalimat pendek yang dipakai sebagai dasar tuntutan atau pegangan hidup.",
+                    "Laporan tertulis mengenai hasil pengamatan suatu peristiwa alam di lapangan.",
+                    "Karangan fiksi pendek yang selesai dibaca dalam sekali duduk."
+                ],
+                answer: 0
+            },
+            {
+                topic: "Iklan, Slogan, dan Poster",
+                passage: null,
+                question: "Manakah di antara contoh berikut yang merupakan slogan bertema lingkungan hidup?",
+                options: [
+                    "Beli dua gratis satu khusus pembelian botol minum hari ini!",
+                    "Hijaukan Bumimu, Selamatkan Masa Depan Anak Cucumu.",
+                    "Diberitahukan kepada warga bahwa kerja bakti dimulai pukul 07.00 WIB.",
+                    "Dicari tenaga kebersihan taman kota yang jujur dan disiplin."
+                ],
+                answer: 1
+            },
+            {
+                topic: "Iklan, Slogan, dan Poster",
+                passage: null,
+                question: "Tujuan utama pemasangan iklan penawaran (niaga) di media massa adalah...",
+                options: [
+                    "Mengajak masyarakat agar tertarik membeli atau menggunakan produk/jasa yang ditawarkan",
+                    "Memberikan teguran kepada warga agar menjaga kebersihan lingkungan",
+                    "Menyampaikan berita duka cita kepada sanak saudara",
+                    "Melaporkan hasil observasi cuaca harian"
+                ],
+                answer: 0
+            },
+            {
+                topic: "Gagasan Pokok & Deduktif/Induktif",
+                passage: "Membaca buku secara rutin memberikan banyak manfaat bagi perkembangan otak remaja. Kebiasaan ini mampu meningkatkan daya konsentrasi serta memperkaya kosakata dalam berkomunikasi. Selain itu, membaca juga melatih kemampuan berpikir kritis dalam menganalisis suatu permasalahan.",
+                question: "Gagasan pokok yang terkandung dalam paragraf di atas adalah...",
+                options: [
+                    "Membaca mampu memperkaya kosakata remaja dalam berkomunikasi.",
+                    "Manfaat rutin membaca buku bagi perkembangan otak remaja.",
+                    "Remaja harus menganalisis permasalahan setiap hari.",
+                    "Daya konsentrasi hanya dapat ditingkatkan dengan membaca novel."
+                ],
+                answer: 1
+            },
+            {
+                topic: "Gagasan Pokok & Deduktif/Induktif",
+                passage: "Setiap pagi sebelum berangkat ke sekolah, Raka selalu merapikan tempat tidurnya sendiri. Setelah itu, ia membantu ibunya menyapu halaman rumah. Di sekolah pun, Raka tidak pernah terlambat mengumpulkan tugas dari guru. Dengan demikian, Raka adalah siswa yang sangat disiplin dan bertanggung jawab.",
+                question: "Berdasarkan letak kalimat utamanya, contoh paragraf di atas termasuk jenis paragraf...",
+                options: [
+                    "Deduktif (kalimat utama di awal paragraf)",
+                    "Induktif (kalimat utama di akhir paragraf)",
+                    "Ineratif (kalimat utama di tengah paragraf)",
+                    "Deskriptif naratif"
+                ],
+                answer: 1
+            },
+            {
+                topic: "Gagasan Pokok & Deduktif/Induktif",
+                passage: null,
+                question: "Ciri utama paragraf deduktif adalah...",
+                options: [
+                    "Dimulai dengan pernyataan umum di awal kalimat, kemudian diikuti kalimat-kalimat penjelas yang bersifat khusus.",
+                    "Diawali dengan rincian contoh-contoh khusus, lalu diakhiri dengan simpulan umum di akhir paragraf.",
+                    "Tidak memiliki kalimat utama karena seluruh kalimatnya sama penting.",
+                    "Selalu diakhiri dengan konjungsi 'jadi' atau 'oleh karena itu'."
+                ],
+                answer: 0
+            },
+            {
+                topic: "Gagasan Pokok & Deduktif/Induktif",
+                passage: "Pencemaran sungai di kawasan perkotaan semakin memprihatinkan akibat perilaku manusia. Banyak warga yang masih membuang sampah rumah tangga langsung ke aliran sungai. Limbah cair dari industri kecil juga kerap dialirkan tanpa proses penyaringan terlebih dahulu.",
+                question: "Kalimat utama pada paragraf deduktif di atas terletak pada kalimat...",
+                options: [
+                    "Pertama",
+                    "Kedua",
+                    "Ketiga",
+                    "Seluruh kalimat"
+                ],
+                answer: 0
+            },
+            {
+                topic: "Gagasan Pokok & Deduktif/Induktif",
+                passage: null,
+                question: "Perbedaan fungsi antara gagasan pokok dan gagasan pendukung dalam sebuah paragraf adalah...",
+                options: [
+                    "Gagasan pokok menjadi inti bahasan paragraf, sedangkan gagasan pendukung berfungsi menjelaskan atau memerinci gagasan pokok.",
+                    "Gagasan pokok selalu berupa contoh, sedangkan gagasan pendukung berupa simpulan.",
+                    "Gagasan pokok terletak di luar paragraf, sedangkan gagasan pendukung di dalam paragraf.",
+                    "Gagasan pendukung lebih penting daripada gagasan pokok."
+                ],
+                answer: 0
+            },
+            {
+                topic: "Gagasan Pokok & Deduktif/Induktif",
+                passage: "Bunga melati memiliki aroma harum yang menenangkan pikiran. Bunga mawar dikenal dengan keindahan kelopaknya yang berwarna-warni. Sementara itu, bunga matahari selalu tumbuh menghadap arah sinar surya. Jadi, setiap jenis bunga memiliki keunikan dan daya tarik tersendiri.",
+                question: "Gagasan utama paragraf induktif di atas adalah...",
+                options: [
+                    "Bunga melati memiliki aroma harum yang menenangkan.",
+                    "Setiap jenis bunga memiliki keunikan dan daya tarik tersendiri.",
+                    "Bunga matahari hanya tumbuh di daerah panas.",
+                    "Kelopak bunga mawar berwarna-warni."
+                ],
+                answer: 1
+            },
+            {
+                topic: "Gagasan Pokok & Deduktif/Induktif",
+                passage: "Udara pagi di desa terasa sangat sejuk karena masih minim polusi kendaraan. Hamparan sawah hijau membentang luas di sisi timur. Burung-burung berkicau riang menyambut sang surya. Suasana pedesaan memang selalu menawarkan ketenangan jiwa.",
+                question: "Paragraf di atas dikembangkan secara...",
+                options: [
+                    "Deduktif dengan kalimat utama di kalimat pertama",
+                    "Induktif dengan kesimpulan di kalimat terakhir",
+                    "Campuran tanpa kalimat utama",
+                    "Persuasif ajakan"
+                ],
+                answer: 1
+            },
+            {
+                topic: "Artikel Ilmiah Populer",
+                passage: null,
+                question: "Pengertian artikel ilmiah populer yang paling tepat adalah...",
+                options: [
+                    "Karya tulis yang mengandung ilmu pengetahuan dan ditulis dengan bahasa yang ringan serta mudah dipahami oleh masyarakat umum.",
+                    "Laporan penelitian laboratorium yang menggunakan istilah teknis rumit khusus untuk kalangan profesor.",
+                    "Cerita fiksi bertema sains dan petualangan luar angkasa bagi remaja.",
+                    "Berita singkat mengenai peristiwa kriminal yang dimuat di surat kabar harian."
+                ],
+                answer: 0
+            },
+            {
+                topic: "Artikel Ilmiah Populer",
+                passage: "Tidur yang cukup bukan sekadar mengistirahatkan tubuh yang lelah. Secara neurologis, saat kita tertidur pulas, otak melakukan proses konsolidasi memori atau pemilahan informasi penting yang dipelajari sepanjang hari. Remaja usia 13–18 tahun idealnya tidur selama 8 hingga 10 jam setiap malam.",
+                question: "Ciri artikel ilmiah populer yang tampak pada kutipan teks di atas adalah...",
+                options: [
+                    "Menyajikan pengetahuan ilmiah (kerja otak saat tidur) dengan bahasa komunikatif dan mudah dimengerti pembaca.",
+                    "Menggunakan alur cerita dan dialog antartokoh untuk menghibur pembaca.",
+                    "Memuat promosi penjualan kasur kesehatan modern.",
+                    "Berisi pendapat pribadi penulis tanpa dasar ilmu pengetahuan."
+                ],
+                answer: 0
+            },
+            {
+                topic: "Artikel Ilmiah Populer",
+                passage: null,
+                question: "Berikut ini yang merupakan ciri-ciri kebahasaan dan penyajian artikel ilmiah populer adalah...",
+                options: [
+                    "Menggunakan bahasa santai, komunikatif, tidak kaku, namun tetap didukung oleh data atau fakta ilmiah.",
+                    "Menggunakan bahasa sastra klasik yang penuh majas dan ungkapan kiasan.",
+                    "Wajib menyertakan daftar pustaka puluhan halaman dan rumus statistik rumit.",
+                    "Mengabaikan kebenaran fakta demi menarik simpati pembaca."
+                ],
+                answer: 0
+            },
+            {
+                topic: "Artikel Ilmiah Populer",
+                passage: "Cahaya biru (blue light) yang dipancarkan layar gawai menjelang tidur dapat menghambat produksi hormon melatonin, yakni hormon yang memberi sinyal alami kepada tubuh bahwa sudah waktunya beristirahat.",
+                question: "Berdasarkan kutipan artikel ilmiah populer tersebut, akibat dari paparan cahaya biru gawai menjelang tidur adalah...",
+                options: [
+                    "Meningkatkan produksi hormon melatonin secara drastis.",
+                    "Menghambat produksi hormon melatonin sehingga mengganggu sinyal istirahat tubuh.",
+                    "Membuat mata menjadi lebih segar dan cepat tertidur pulas.",
+                    "Menghilangkan rasa lelah setelah belajar seharian."
+                ],
+                answer: 1
+            },
+            {
+                topic: "Artikel Ilmiah Populer",
+                passage: null,
+                question: "Unsur-unsur utama yang membangun kerangka sebuah artikel ilmiah populer secara runtut adalah...",
+                options: [
+                    "Judul, pendahuluan (pengenalan isu), isi/pembahasan (fakta dan analisis), serta penutup/simpulan.",
+                    "Orientasi, komplikasi, klimaks, resolusi, dan koda.",
+                    "Abstrak, landasan teori, metodologi penelitian kuantitatif, dan lampiran.",
+                    "Tesis, rangkaian argumen, dan penegasan ulang hukum."
+                ],
+                answer: 0
+            },
+            {
+                topic: "Artikel Ilmiah Populer",
+                passage: "Sampah plastik di lautan kini menjadi ancaman serius bagi kelangsungan hidup biota laut. Berdasarkan riset, jutaan ton sampah plastik mencemari ekosistem perairan setiap tahunnya.",
+                question: "Kutipan tersebut layak dimuat dalam artikel ilmiah populer karena...",
+                options: [
+                    "Mengangkat isu nyata yang didukung riset ilmiah dengan gaya bahasa populer",
+                    "Merupakan cerita fiksi fantasi murni pengarang",
+                    "Berisi puisi keindahan alam bawah laut",
+                    "Merupakan surat pribadi kepada sahabat"
+                ],
+                answer: 0
+            },
+            {
+                topic: "Unsur Intrinsik & Karya Fiksi",
+                passage: null,
+                question: "Berikut ini yang termasuk ke dalam unsur-unsur intrinsik (unsur pembangun dari dalam) sebuah karya fiksi adalah...",
+                options: [
+                    "Tema, tokoh dan penokohan, alur (plot), latar (setting), sudut pandang, gaya bahasa, dan amanat",
+                    "Latar belakang pendidikan pengarang, kondisi ekonomi masyarakat, dan nilai budaya",
+                    "Penerbit buku, tahun terbit, jumlah halaman, dan harga jual buku",
+                    "Judul artikel, sumber data statistik, dan daftar pustaka"
+                ],
+                answer: 0
+            },
+            {
+                topic: "Unsur Intrinsik & Karya Fiksi",
+                passage: "Langit senja di pelabuhan kecil itu memerah saga. Angin laut berembus kencang menerbangkan ujung kerudung Sari yang masih berdiri mematung di dermaga kayu menanti kapal nelayan ayahnya merapat.",
+                question: "Unsur intrinsik latar tempat dan waktu yang tergambar dalam kutipan karya fiksi di atas adalah...",
+                options: [
+                    "Di atas kapal nelayan pada pagi hari",
+                    "Di dermaga pelabuhan kecil pada waktu senja",
+                    "Di tepi pantai berpasir putih pada tengah malam",
+                    "Di rumah kayu pada siang hari"
+                ],
+                answer: 1
+            },
+            {
+                topic: "Unsur Intrinsik & Karya Fiksi",
+                passage: "'Sudahlah, Danu! Tidak perlu kita laporkan dompet yang kita temukan di lapangan ini ke guru piket,' bisik Bima. Danu menggeleng tegas, 'Tidak, Bim. Pemiliknya pasti kebingungan mencarinya. Kita harus segera menyerahkannya ke ruang guru sekarang!'",
+                question: "Penokohan atau watak tokoh Danu berdasarkan kutipan dialog tersebut adalah...",
+                options: [
+                    "Penakut dan mudah dipengaruhi teman",
+                    "Jujur dan memiliki kepedulian terhadap orang lain",
+                    "Sombong dan suka mengatur teman",
+                    "Ceroboh dan tergesa-gesa"
+                ],
+                answer: 1
+            },
+            {
+                topic: "Unsur Intrinsik & Karya Fiksi",
+                passage: null,
+                question: "Pengertian karya fiksi yang tepat adalah...",
+                options: [
+                    "Karya sastra yang berisi cerita rekaan atau khayalan yang didasari oleh imajinasi pengarang, bukan kejadian nyata.",
+                    "Karya tulis yang disusun berdasarkan hasil wawancara dan pengamatan fakta di lapangan.",
+                    "Buku panduan resmi yang berisi tata cara penggunaan alat elektronik.",
+                    "Biografi tokoh pahlawan nasional yang ditulis sesuai arsip sejarah."
+                ],
+                answer: 0
+            },
+            {
+                topic: "Unsur Intrinsik & Karya Fiksi",
+                passage: "Aku melangkah gontai memasuki ruang kelas yang masih sepi. Kertas hasil ulangan di tanganku terasa berat. Nilai merah di pojok kanan atas seakan mengejek kemalasanku selama seminggu terakhir.",
+                question: "Sudut pandang yang digunakan pengarang dalam kutipan cerpen di atas adalah...",
+                options: [
+                    "Sudut pandang orang pertama pelaku utama",
+                    "Sudut pandang orang ketiga serba tahu",
+                    "Sudut pandang orang kedua",
+                    "Sudut pandang orang ketiga pengamat"
+                ],
+                answer: 0
+            },
+            {
+                topic: "Unsur Intrinsik & Karya Fiksi",
+                passage: "Meskipun berasal dari keluarga sederhana, Tari tidak pernah berkecil hati. Setiap malam ia tekun belajar di bawah lampu meja yang redup hingga akhirnya berhasil meraih juara olimpiade sains nasional.",
+                question: "Amanat (pesan moral) yang terkandung dalam kutipan cerita fiksi di atas adalah...",
+                options: [
+                    "Keterbatasan ekonomi bukanlah penghalang untuk meraih prestasi jika disertai ketekunan belajar.",
+                    "Belajar di bawah lampu yang redup akan membuat seseorang menjadi juara.",
+                    "Hanya siswa dari keluarga sederhana yang bisa mengikuti olimpiade sains.",
+                    "Kita tidak perlu bersekolah jika sudah rajin belajar di rumah."
+                ],
+                answer: 0
+            },
+            {
+                topic: "Unsur Intrinsik & Karya Fiksi",
+                passage: null,
+                question: "Ciri-ciri utama yang membedakan karya fiksi dengan karya nonfiksi adalah...",
+                options: [
+                    "Karya fiksi bersifat imajinatif dan menggunakan bahasa konotatif/ekspresif, sedangkan nonfiksi bersifat faktual dan menggunakan bahasa denotatif.",
+                    "Karya fiksi selalu lebih panjang halamannya daripada karya nonfiksi.",
+                    "Karya fiksi tidak memiliki pesan moral, sedangkan nonfiksi memiliki amanat.",
+                    "Karya fiksi ditulis oleh ilmuwan, sedangkan nonfiksi ditulis oleh sastrawan."
+                ],
+                answer: 0
+            },
+            {
+                topic: "Unsur Intrinsik & Karya Fiksi",
+                passage: null,
+                question: "Contoh judul karya yang termasuk ke dalam kategori karya fiksi adalah...",
+                options: [
+                    "Laskar Pelangi dan Negeri 5 Menara",
+                    "Kamus Besar Bahasa Indonesia dan Ensiklopedia Sains",
+                    "Laporan Hasil Pengamatan Ekosistem Hutan Bakau",
+                    "Biografi Jenderal Soedirman: Pahlawan Pembela Tanah Air"
+                ],
+                answer: 0
+            },
+            {
+                topic: "Kalimat Aktif dan Pasif",
+                passage: null,
+                question: "Ciri utama kalimat aktif transitif adalah...",
+                options: [
+                    "Subjeknya melakukan suatu pekerjaan, predikatnya berimbuhan meN-, dan memerlukan kehadiran objek.",
+                    "Subjeknya dikenai suatu pekerjaan dan predikatnya diawali imbuhan di- atau ter-.",
+                    "Predikatnya tidak memerlukan objek sehingga tidak dapat diubah menjadi kalimat pasif.",
+                    "Selalu diawali dengan kata keterangan tempat dan waktu."
+                ],
+                answer: 0
+            },
+            {
+                topic: "Kalimat Aktif dan Pasif",
+                passage: null,
+                question: "Perhatikan kalimat aktif berikut: 'Para siswa kelas VIII menanam ratusan bibit bakau di pesisir pantai.' Jika diubah menjadi kalimat pasif yang tepat, bentuknya adalah...",
+                options: [
+                    "Ratusan bibit bakau ditanam oleh para siswa kelas VIII di pesisir pantai.",
+                    "Di pesisir pantai para siswa kelas VIII bertanam ratusan bibit bakau.",
+                    "Ratusan bibit bakau tertanam sendiri di pesisir pantai.",
+                    "Para siswa kelas VIII ditanami ratusan bibit bakau."
+                ],
+                answer: 0
+            },
+            {
+                topic: "Kalimat Aktif dan Pasif",
+                passage: null,
+                question: "Manakah di antara contoh berikut yang merupakan kalimat aktif intransitif (tidak memerlukan objek)?",
+                options: [
+                    "Ayah membaca surat kabar di teras rumah.",
+                    "Adik tidur pulas di kamar sejak pukul sembilan malam.",
+                    "Ibu memasak sayur bayam di dapur.",
+                    "Rina menyiram tanaman bunga di halaman."
+                ],
+                answer: 1
+            },
+            {
+                topic: "Kalimat Aktif dan Pasif",
+                passage: null,
+                question: "Perhatikan kalimat pasif berikut: 'Buku antologi puisi itu telah saya baca kemarin sore.' Bentuk kalimat aktif yang benar dari kalimat tersebut adalah...",
+                options: [
+                    "Saya telah membaca buku antologi puisi itu kemarin sore.",
+                    "Kemarin sore buku antologi puisi itu dibaca oleh saya.",
+                    "Buku antologi puisi itu membacakan saya kemarin sore.",
+                    "Saya terbaca buku antologi puisi itu kemarin sore."
+                ],
+                answer: 0
+            },
+            {
+                topic: "Kalimat Aktif dan Pasif",
+                passage: "Panitia lomba literasi telah mengumumkan daftar pemenang pagi ini. Seluruh piala penghargaan akan diserahkan oleh kepala sekolah pada hari Senin.",
+                question: "Jenis kalimat pada kalimat pertama dan kalimat kedua kutipan di atas secara berurutan adalah...",
+                options: [
+                    "Kalimat pasif dan kalimat aktif",
+                    "Kalimat aktif dan kalimat pasif",
+                    "Keduanya kalimat aktif",
+                    "Keduanya kalimat pasif"
+                ],
+                answer: 1
+            },
+            {
+                topic: "Fakta dan Opini",
+                passage: null,
+                question: "Pengertian kalimat fakta yang paling tepat adalah...",
+                options: [
+                    "Kalimat yang berisi hal, keadaan, atau peristiwa yang merupakan kenyataan dan benar-benar terjadi serta dapat dibuktikan kebenarannya.",
+                    "Kalimat yang berisi pendapat, pikiran, atau pendirian seseorang terhadap suatu hal yang belum tentu disetujui orang lain.",
+                    "Kalimat yang berisi ramalan atau perkiraan cuaca di masa yang akan datang.",
+                    "Kalimat yang berisi ajakan atau bujukan untuk melakukan sesuatu."
+                ],
+                answer: 0
+            },
+            {
+                topic: "Fakta dan Opini",
+                passage: null,
+                question: "Ciri-ciri kalimat opini yang membedakannya dari kalimat fakta adalah...",
+                options: [
+                    "Bersifat subjektif, belum tentu terjadi, dan sering ditandai kata seperti 'menurut saya', 'sebaiknya', 'mungkin', atau 'sangat'.",
+                    "Menyertakan data angka statistik resmi, tanggal kejadian, dan tempat yang pasti.",
+                    "Dapat dibuktikan kebenarannya oleh siapa saja secara objektif.",
+                    "Berisi peristiwa sejarah yang telah tercatat dalam dokumen negara."
+                ],
+                answer: 0
+            },
+            {
+                topic: "Fakta dan Opini",
+                passage: "1) Indonesia merupakan negara kepulauan terbesar di dunia yang memiliki lebih dari 17.000 pulau. 2) Keindahan pantai di wilayah Indonesia timur sungguh tiada tandingannya di dunia. 3) Berdasarkan data Badan Pusat Statistik, jumlah penduduk Indonesia terus mengalami pertumbuhan setiap dekade. 4) Sebaiknya pemerintah lebih gencar mempromosikan wisata bahari ke mancanegara.",
+                question: "Kalimat yang merupakan fakta dalam kutipan paragraf di atas ditunjukkan oleh nomor...",
+                options: [
+                    "1) dan 3)",
+                    "1) dan 2)",
+                    "2) dan 4)",
+                    "3) dan 4)"
+                ],
+                answer: 0
+            },
+            {
+                topic: "Fakta dan Opini",
+                passage: "1) Sampah plastik membutuhkan waktu ratusan tahun untuk terurai di dalam tanah. 2) Menurut para pemerhati lingkungan, penggunaan kantong belanja kain jauh lebih bijak daripada kantong plastik sekali pakai. 3) Sungai Citarum mengalir melintasi beberapa kabupaten di Provinsi Jawa Barat.",
+                question: "Kalimat yang merupakan opini dalam kutipan teks di atas terdapat pada nomor...",
+                options: [
+                    "1)",
+                    "2)",
+                    "3)",
+                    "1) dan 3)"
+                ],
+                answer: 1
+            },
+            {
+                topic: "Fakta dan Opini",
+                passage: null,
+                question: "Manakah di antara contoh kalimat berikut yang merupakan kalimat fakta?",
+                options: [
+                    "Pelajaran Bahasa Indonesia adalah mata pelajaran yang paling menyenangkan di sekolah.",
+                    "Proklamasi Kemerdekaan Indonesia dibacakan oleh Ir. Soekarno pada tanggal 17 Agustus 1945.",
+                    "Hujan deras diperkirakan akan turun di wilayah perkotaan pada sore hari nanti.",
+                    "Bersepeda di pagi hari terasa jauh lebih menyegarkan daripada lari santai."
+                ],
+                answer: 1
+            },
+            {
+                topic: "Makna Kata dalam Teks",
+                passage: "Hutan mangrove memiliki peran yang sangat <b>vital</b> dalam menjaga kelestarian ekosistem pesisir. Tanpa keberadaan hutan mangrove, garis pantai akan sangat rentan mengalami pengikisan akibat hantaman gelombang laut.",
+                question: "Makna kata yang diketik tebal (<b>vital</b>) dalam teks tersebut adalah...",
+                options: [
+                    "Sangat penting atau menentukan",
+                    "Sangat berbahaya atau mengancam",
+                    "Bersifat sementara dan mudah diganti",
+                    "Berukuran besar dan berat"
+                ],
+                answer: 0
+            },
+            {
+                topic: "Makna Kata dalam Teks",
+                passage: "Pemerintah daerah terus berupaya melakukan <b>reboisasi</b> di kawasan lereng gunung yang gundul guna mencegah terjadinya bencana tanah longsor saat musim hujan tiba.",
+                question: "Makna kata yang diketik tebal (<b>reboisasi</b>) dalam teks tersebut adalah...",
+                options: [
+                    "Penebangan pohon secara terencana untuk industri kayu",
+                    "Penanaman kembali hutan yang telah gundul atau tandus",
+                    "Pembangunan tanggul beton di sepanjang aliran sungai",
+                    "Pemindahan penduduk dari daerah rawan bencana"
+                ],
+                answer: 1
+            },
+            {
+                topic: "Makna Kata dalam Teks",
+                passage: "Para peneliti menemukan bahwa spesies burung endemik tersebut kini berada di ambang <b>kepunahan</b> akibat penyempitan habitat alami mereka di hutan tropis.",
+                question: "Makna kata yang diketik tebal (<b>kepunahan</b>) dalam teks tersebut adalah...",
+                options: [
+                    "Proses bertambahnya jumlah populasi secara cepat",
+                    "Keadaan habis lenyapnya suatu jenis makhluk hidup sehingga tidak ada lagi yang tersisa",
+                    "Perpindahan hewan dari satu pulau ke pulau lain mencari makan",
+                    "Perubahan bentuk fisik hewan untuk menyesuaikan diri dengan lingkungan"
+                ],
+                answer: 1
+            },
+            {
+                topic: "Makna Kata dalam Teks",
+                passage: "Dalam menulis artikel ilmiah populer, penulis hendaknya menyajikan data yang <b>akurat</b> agar informasi yang diterima masyarakat tidak menimbulkan kesalahpahaman.",
+                question: "Makna kata yang diketik tebal (<b>akurat</b>) dalam teks tersebut adalah...",
+                options: [
+                    "Teliti, saksama, cermat, dan tepat benar",
+                    "Panjang lebar dan berbelit-belit",
+                    "Menarik perhatian dan penuh khayalan",
+                    "Singkat namun tidak memiliki sumber jelas"
+                ],
+                answer: 0
+            },
+            {
+                topic: "Pujian, Kritik, Saran, dan Serangan",
+                passage: "Pementasan drama teater siswa kelas 8 tadi malam sangat memukau penonton. Akting para pemeran begitu menjiwai dan ekspresif. Namun, tata suara mikrofon di bagian tengah panggung sempat berdengung keras sehingga mengganggu pendengaran. Sebaiknya panitia memeriksa kembali peralatan audio sebelum acara dimulai.",
+                question: "Kalimat dalam kutipan di atas yang berisi bentuk kritik adalah...",
+                options: [
+                    "Pementasan drama teater siswa kelas 8 tadi malam sangat memukau penonton.",
+                    "Akting para pemeran begitu menjiwai dan ekspresif.",
+                    "Tata suara mikrofon di bagian tengah panggung sempat berdengung keras sehingga mengganggu pendengaran.",
+                    "Sebaiknya panitia memeriksa kembali peralatan audio sebelum acara dimulai."
+                ],
+                answer: 2
+            },
+            {
+                topic: "Pujian, Kritik, Saran, dan Serangan",
+                passage: null,
+                question: "Perbedaan mendasar antara kritik dan saran dalam sebuah tanggapan adalah...",
+                options: [
+                    "Kritik berisi tanggapan disertai uraian kekurangan/kesalahan suatu hal secara objektif, sedangkan saran berisi usul atau jalan keluar untuk perbaikan.",
+                    "Kritik selalu berupa cacian kasar, sedangkan saran berupa pujian manis.",
+                    "Kritik hanya ditujukan kepada karya sastra, sedangkan saran ditujukan kepada orang lain.",
+                    "Kritik dan saran memiliki arti yang sepenuhnya sama tanpa perbedaan."
+                ],
+                answer: 0
+            },
+            {
+                topic: "Pujian, Kritik, Saran, dan Serangan",
+                passage: null,
+                question: "Perhatikan kalimat berikut: 'Program kerja ketua OSIS yang baru ini sangat ambisius, namun sayangnya ia hanya mencari popularitas pribadi semata tanpa memikirkan aspirasi anggota.' Tanggapan tersebut tergolong sebagai bentuk...",
+                options: [
+                    "Pujian atas prestasi kerja OSIS",
+                    "Saran membangun untuk perbaikan program",
+                    "Serangan (menyerang pribadi tokoh secara subjektif tanpa dasar objektif)",
+                    "Fakta ilmiah mutlak"
+                ],
+                answer: 2
+            }
+        ];
+
+        let studentInfo = { nama: "", kelas: "", absen: "", sekolah: "", tanggal: "" };
+        let currentQuestionIndex = 0;
+        let userAnswers = new Array(questionsData.length).fill(null);
+        let examActive = false;
+        let totalTimeSeconds = 155 * 60; // Diperbarui menjadi 2 jam 35 menit (155 menit)
+        let remainingSeconds = totalTimeSeconds;
+        let timerInterval = null;
+        let cheatCount = 0;
+        let cheatReasons = [];
+        let longPressTimer = null;
+
+        function shuffleQuestions() {
+            for (let i = questionsData.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [questionsData[i], questionsData[j]] = [questionsData[j], questionsData[i]];
+            }
+        }
+
+        window.onload = function () {
+            if (window.lucide) { lucide.createIcons(); }
+            document.getElementById('footer-year').textContent = new Date().getFullYear();
+            populateDateSelectors();
+            setupAntiCheatListeners();
+        };
+
+        function populateDateSelectors() {
+            const daySelect = document.getElementById('select-hari');
+            const yearSelect = document.getElementById('select-tahun');
+            const monthSelect = document.getElementById('select-bulan');
+
+            for (let d = 1; d <= 31; d++) {
+                const opt = document.createElement('option');
+                opt.value = d; opt.textContent = d;
+                daySelect.appendChild(opt);
+            }
+
+            const currentYear = new Date().getFullYear();
+            for (let y = currentYear - 1; y <= currentYear + 3; y++) {
+                const opt = document.createElement('option');
+                opt.value = y; opt.textContent = y;
+                yearSelect.appendChild(opt);
+            }
+
+            const today = new Date();
+            const months = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+            daySelect.value = today.getDate();
+            monthSelect.value = months[today.getMonth()];
+            yearSelect.value = today.getFullYear();
+        }
+
+        function recordCheat(reason) {
+            if (!examActive) return;
+            cheatCount++;
+            if (!cheatReasons.includes(reason)) { cheatReasons.push(reason); }
+            showModal(
+                "warning",
+                "Peringatan Sistem Pengawas!",
+                `Terdeteksi aktivitas mencurigakan (${cheatCount}x): "${reason}". 3 pelanggaran pertama mengurangi 15 poin, dan pelanggaran berikutnya menambah pengurangan skor.`,
+                `<button onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm cursor-pointer">Saya Mengerti & Lanjutkan</button>`
+            );
+        }
+
+        function setupAntiCheatListeners() {
+            document.addEventListener("visibilitychange", function () {
+                if (document.hidden && examActive) { recordCheat("Keluar dari tab ujian atau berpindah aplikasi"); }
+            });
+            window.addEventListener("blur", function () {
+                if (examActive) { recordCheat("Meninggalkan jendela halaman ujian"); }
+            });
+            document.addEventListener("contextmenu", function (e) {
+                if (examActive) { e.preventDefault(); recordCheat("Membuka menu klik kanan / menekan lama"); }
+            });
+            const examArea = document.getElementById("exam-section");
+            examArea.addEventListener("touchstart", function (e) {
+                if (!examActive) return;
+                if (e.target.closest("button")) return;
+                longPressTimer = setTimeout(() => { recordCheat("Menekan lama (long-press) pada area teks soal"); }, 750);
+            }, { passive: true });
+            examArea.addEventListener("touchend", () => clearTimeout(longPressTimer));
+            examArea.addEventListener("touchmove", () => clearTimeout(longPressTimer));
+            document.addEventListener("copy", function (e) {
+                if (examActive) { e.preventDefault(); recordCheat("Mencoba menyalin teks soal ujian"); }
+            });
+        }
+
+        document.getElementById("student-form").addEventListener("submit", function (e) {
+            e.preventDefault();
+            const nama = document.getElementById("input-nama").value.trim();
+            const kelas = document.getElementById("input-kelas").value.trim();
+            const absen = document.getElementById("input-absen").value.trim();
+            const sekolah = document.getElementById("input-sekolah").value.trim();
+            const hari = document.getElementById("select-hari").value;
+            const bulan = document.getElementById("select-bulan").value;
+            const tahun = document.getElementById("select-tahun").value;
+
+            if (!nama || !kelas || !absen || !sekolah || !hari || !bulan || !tahun) {
+                showModal("info", "Data Belum Lengkap", "Harap isi seluruh kolom biodata dan tanggal ujian.", `<button onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-slate-900 text-white font-bold text-sm cursor-pointer">Tutup</button>`);
+                return;
+            }
+
+            studentInfo = { nama, kelas, absen, sekolah, tanggal: `${hari} ${bulan} ${tahun}` };
+            shuffleQuestions();
+
+            const initials = nama.split(" ").map(n => n[0]).join("").substring(0, 2).toUpperCase();
+            document.getElementById("avatar-initials").textContent = initials || "S";
+            document.getElementById("display-student-name").textContent = `${studentInfo.nama} (Absen ${studentInfo.absen})`;
+            document.getElementById("display-student-meta").textContent = `Kelas ${studentInfo.kelas} • ${studentInfo.sekolah}`;
+
+            document.getElementById("login-section").classList.add("hidden");
+            document.getElementById("exam-section").classList.remove("hidden");
+            document.getElementById("timer-container").classList.remove("hidden");
+
+            examActive = true;
+            renderQuestion(0);
+            startTimer();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        function startTimer() {
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                remainingSeconds--;
+                updateTimerDisplay();
+                if (remainingSeconds <= 0) {
+                    clearInterval(timerInterval);
+                    finishExam();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const hrs = Math.floor(remainingSeconds / 3600);
+            const mins = Math.floor((remainingSeconds % 3600) / 60);
+            const secs = remainingSeconds % 60;
+            const formatted = String(hrs).padStart(2, '0') + ":" + String(mins).padStart(2, '0') + ":" + String(secs).padStart(2, '0');
+            const displayEl = document.getElementById("timer-display");
+            displayEl.textContent = formatted;
+            if (remainingSeconds <= 600) {
+                displayEl.classList.remove("text-teal-300");
+                displayEl.classList.add("text-rose-400");
+            }
+        }
+
+        function renderQuestion(index) {
+            currentQuestionIndex = index;
+            const q = questionsData[index];
+
+            document.getElementById("current-q-counter").textContent = index + 1;
+            document.getElementById("current-q-topic").textContent = q.topic;
+
+            const passageBox = document.getElementById("reading-passage-box");
+            const passageText = document.getElementById("reading-passage-text");
+            if (q.passage) {
+                passageBox.classList.remove("hidden");
+                passageText.innerHTML = q.passage;
+            } else {
+                passageBox.classList.add("hidden");
+                passageText.innerHTML = "";
+            }
+
+            document.getElementById("question-text").innerHTML = q.question;
+
+            const optionsContainer = document.getElementById("options-container");
+            optionsContainer.innerHTML = "";
+            const letters = ["A", "B", "C", "D"];
+
+            q.options.forEach((optText, optIdx) => {
+                const isSelected = userAnswers[index] === optIdx;
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.onclick = () => selectOption(optIdx);
+                btn.className = `w-full text-left p-4 rounded-2xl border-2 transition flex items-start gap-3.5 cursor-pointer ${
+                    isSelected ? "border-teal-600 bg-teal-50/70 shadow-sm" : "border-slate-200 hover:border-slate-300 bg-white hover:bg-slate-50"
+                }`;
+                btn.innerHTML = `
+                    <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 mt-0.5 transition ${
+                        isSelected ? "bg-teal-700 text-amber-300" : "bg-slate-100 text-slate-700"
+                    }">${letters[optIdx]}</span>
+                    <span class="text-sm sm:text-base font-medium text-slate-800 leading-snug">${optText}</span>
+                `;
+                optionsContainer.appendChild(btn);
+            });
+
+            document.getElementById("btn-prev").disabled = index === 0;
+            if (index === questionsData.length - 1) {
+                document.getElementById("btn-next").classList.add("hidden");
+                document.getElementById("btn-finish").classList.remove("hidden");
+            } else {
+                document.getElementById("btn-next").classList.remove("hidden");
+                document.getElementById("btn-finish").classList.add("hidden");
+            }
+
+            const answeredTotal = userAnswers.filter(a => a !== null).length;
+            document.getElementById("answered-count").textContent = answeredTotal;
+        }
+
+        function selectOption(optIdx) {
+            userAnswers[currentQuestionIndex] = optIdx;
+            renderQuestion(currentQuestionIndex);
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) { renderQuestion(currentQuestionIndex - 1); }
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < questionsData.length - 1) { renderQuestion(currentQuestionIndex + 1); }
+        }
+
+        function confirmFinishExam() {
+            const unanswered = userAnswers.filter(a => a === null).length;
+            const msg = unanswered > 0
+                ? `Masih ada ${unanswered} soal yang belum Anda jawab. Yakin ingin mengumpulkan ujian sekarang?`
+                : `Semua 50 soal telah Anda jawab. Yakin ingin mengumpulkan jawaban sekarang?`;
+
+            showModal("confirm", "Konfirmasi Pengumpulan Ujian", msg, `
+                <button onclick="closeModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-100 cursor-pointer">Periksa Lagi</button>
+                <button onclick="closeModal(); finishExam();" class="px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm cursor-pointer">Ya, Kumpulkan</button>
+            `);
+        }
+
+        function finishExam() {
+            examActive = false;
+            clearInterval(timerInterval);
+
+            const elapsedSeconds = Math.max(1, totalTimeSeconds - remainingSeconds);
+            const elapsedMins = Math.floor(elapsedSeconds / 60);
+            const elapsedSecs = elapsedSeconds % 60;
+            const durationText = `${elapsedMins} menit ${elapsedSecs} detik`;
+
+            let correctCount = 0;
+            questionsData.forEach((q, idx) => {
+                if (userAnswers[idx] === q.answer) { correctCount++; }
+            });
+            const wrongCount = questionsData.length - correctCount;
+
+            const rawScore = correctCount * 2;
+            
+            let penalty = 0;
+            if (cheatCount > 0) {
+                if (cheatCount <= 3) {
+                    penalty = 15;
+                } else {
+                    penalty = 15 + ((cheatCount - 3) * 3);
+                }
+            }
+            const finalScore = Math.max(0, rawScore - penalty);
+
+            // Format Nilai Sesuai Permintaan:
+            // Jika curang: Nilai Akhir <Nilai Murni> (Contoh: 65 <80>)
+            // Jika tidak curang: Nilai Akhir (Contoh: 80)
+            const spreadsheetScoreFormat = cheatCount > 0 ? `${finalScore} <${rawScore}>` : `${finalScore}`;
+
+            document.getElementById("exam-section").classList.add("hidden");
+            document.getElementById("timer-container").classList.add("hidden");
+            document.getElementById("result-section").classList.remove("hidden");
+
+            document.getElementById("res-final-score").textContent = spreadsheetScoreFormat;
+            document.getElementById("res-nama").textContent = studentInfo.nama;
+            document.getElementById("res-kelas-absen").textContent = `${studentInfo.kelas} / No. Absen ${studentInfo.absen}`;
+            document.getElementById("res-sekolah").textContent = studentInfo.sekolah;
+            document.getElementById("res-tanggal-waktu").textContent = `${studentInfo.tanggal} (${durationText})`;
+
+            document.getElementById("res-benar").textContent = `${correctCount} Soal`;
+            document.getElementById("res-salah").textContent = `${wrongCount} Soal`;
+            document.getElementById("res-skor-murni").textContent = `${rawScore} Poin`;
+
+            const honestyBox = document.getElementById("res-honesty-box");
+            const honestyBadge = document.getElementById("res-honesty-badge");
+            const honestyReason = document.getElementById("res-honesty-reason");
+
+            if (cheatCount > 0) {
+                honestyBox.className = "p-4 rounded-2xl border-2 border-rose-500 bg-rose-50/80";
+                honestyBadge.className = "text-xs sm:text-sm font-extrabold px-3.5 py-1 rounded-full bg-rose-600 text-white";
+                honestyBadge.textContent = `TERDETEKSI KECURANGAN (${cheatCount}x - PENALTI ${penalty} POIN)`;
+                honestyReason.className = "text-xs sm:text-sm mt-2 leading-relaxed font-semibold text-rose-800";
+                honestyReason.textContent = `Alasan: Terdeteksi ${cheatCount} pelanggaran (${cheatReasons.join("; ")}). Penalti: ${penalty} poin. Format nilai tersimpan: ${spreadsheetScoreFormat}`;
+            } else {
+                honestyBox.className = "p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50/80";
+                honestyBadge.className = "text-xs sm:text-sm font-extrabold px-3.5 py-1 rounded-full bg-emerald-600 text-white";
+                honestyBadge.textContent = "ANDA JUJUR (BERSIH DARI PELANGGARAN)";
+                honestyReason.className = "text-xs sm:text-sm mt-2 leading-relaxed font-semibold text-emerald-800";
+                honestyReason.textContent = "Keterangan: Peserta mengerjakan seluruh 50 soal secara mandiri tanpa melakukan kecurangan.";
+            }
+
+            const waStatusText = cheatCount > 0
+                ? `Iya (${cheatCount}x pelanggaran -> Nilai Akhir: ${finalScore} <Skor Murni: ${rawScore}>)`
+                : `Tidak (Anda Jujur - Skor: ${finalScore})`;
+
+            const waMessage =
+`📚 *BUKTI HASIL LATIHAN UJIAN BAHASA INDONESIA KELAS 8* 📚
+_Disusun oleh Muhammad Naufal_
+
+👤 *Nama Lengkap:* ${studentInfo.nama}
+🏫 *Kelas / No. Absen:* ${studentInfo.kelas} / ${studentInfo.absen}
+🏢 *Asal Sekolah:* ${studentInfo.sekolah}
+📅 *Tanggal Ujian:* ${studentInfo.tanggal}
+⏱️ *Waktu Mengerjakan:* ${durationText}
+
+📊 *Rincian Hasil:*
+✅ *Jawaban Benar:* ${correctCount} soal (dari 50 soal)
+❌ *Jawaban Salah:* ${wrongCount} soal
+📝 *Skor Murni:* ${rawScore}
+🏆 *NILAI AKHIR:* *${spreadsheetScoreFormat}*
+
+🛡️ *Kecurangan:* *${waStatusText}*
+
+_Mohon izin mengumpulkan bukti hasil ujian ini ke Grup WhatsApp Kelas. Terima kasih!_`;
+
+            document.getElementById("wa-preview-text").value = waMessage;
+            renderReviewSection();
+
+            // Kirim otomatis ke Google Spreadsheet (jika URL sudah diisi)
+            sendDataToSpreadsheet({
+                nama: studentInfo.nama,
+                kelas: studentInfo.kelas,
+                absen: studentInfo.absen,
+                sekolah: studentInfo.sekolah,
+                tanggal: studentInfo.tanggal,
+                nilai: spreadsheetScoreFormat,
+                kejujuran: cheatCount > 0 ? `Curang (${cheatCount}x)` : "Jujur"
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function sendDataToSpreadsheet(payload) {
+            if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.trim() === "") {
+                console.log("URL Google Spreadsheet belum diatur.");
+                return;
+            }
+            fetch(GOOGLE_SCRIPT_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            }).then(() => {
+                console.log("Data berhasil dikirim ke Spreadsheet.");
+            }).catch(err => {
+                console.error("Gagal mengirim data ke spreadsheet:", err);
+            });
+        }
+
+        function renderReviewSection() {
+            const container = document.getElementById("review-answers-list");
+            container.innerHTML = "";
+            const letters = ["A", "B", "C", "D"];
+
+            questionsData.forEach((q, idx) => {
+                const userAns = userAnswers[idx];
+                const isCorrect = userAns === q.answer;
+                const card = document.createElement("div");
+                card.className = `p-4 sm:p-5 rounded-2xl border ${isCorrect ? "border-emerald-200 bg-emerald-50/30" : "border-rose-200 bg-rose-50/30"}`;
+
+                const userAnsText = userAns !== null ? `${letters[userAns]}. ${q.options[userAns]}` : "Tidak dijawab";
+                const correctAnsText = `${letters[q.answer]}. ${q.options[q.answer]}`;
+
+                card.innerHTML = `
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="text-xs font-extrabold text-slate-700">Soal #${idx + 1} • ${q.topic}</span>
+                        <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${isCorrect ? "bg-emerald-100 text-emerald-700" : "bg-rose-100 text-rose-700"}">${isCorrect ? "Benar (+2)" : "Salah (0)"}</span>
+                    </div>
+                    <p class="text-sm font-semibold text-slate-900 mb-3">${q.question}</p>
+                    <div class="space-y-1 text-xs sm:text-sm">
+                        <div class="${isCorrect ? "text-emerald-700 font-semibold" : "text-rose-700 font-semibold"}">Jawaban Anda: ${userAnsText}</div>
+                        ${!isCorrect ? `<div class="text-emerald-700 font-bold">Kunci Jawaban Benar: ${correctAnsText}</div>` : ""}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function copyWhatsAppReport() {
+            const textToCopy = document.getElementById("wa-preview-text").value;
+            const helper = document.getElementById("clipboard-helper");
+            helper.value = textToCopy;
+            helper.select();
+            helper.setSelectionRange(0, 99999);
+            try {
+                document.execCommand("copy");
+                showModal("success", "Berhasil Disalin!", "Teks laporan berhasil disalin! Silakan tempel (paste) dan kirimkan ke Grup WhatsApp Kelas Anda.", `<button onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-teal-700 text-white font-bold text-sm cursor-pointer">Oke, Siap Dikirim!</button>`);
+            } catch (err) {
+                showModal("info", "Salin Manual", "Silakan salin teks secara manual pada kotak pratinjau di bawah.", `<button onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-slate-900 text-white font-bold text-sm cursor-pointer">Tutup</button>`);
+            }
+        }
+
+        function downloadPDFProof() {
+            try {
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+                const safeName = studentInfo.nama.replace(/[^a-z0-9]/gi, '_').toLowerCase();
+                const fileName = `Bukti_Ujian_BIndo8_${safeName}.pdf`;
+
+                const finalScore = document.getElementById("res-final-score").textContent;
+                const benarText = document.getElementById("res-benar").textContent;
+                const salahText = document.getElementById("res-salah").textContent;
+                const murniText = document.getElementById("res-skor-murni").textContent;
+                const tanggalWaktu = document.getElementById("res-tanggal-waktu").textContent;
+
+                doc.setFillColor(244, 247, 246);
+                doc.rect(0, 0, 210, 297, 'F');
+                doc.setDrawColor(11, 25, 30);
+                doc.setLineWidth(0.8);
+                doc.roundedRect(12, 12, 186, 273, 4, 4, 'S');
+
+                doc.setFillColor(11, 25, 30);
+                doc.roundedRect(12, 12, 186, 48, 4, 4, 'F');
+                doc.rect(12, 45, 186, 15, 'F');
+                doc.setFillColor(245, 158, 11);
+                doc.rect(12, 60, 186, 2.2, 'F');
+
+                doc.setFont("helvetica", "bold");
+                doc.setFontSize(16);
+                doc.setTextColor(255, 255, 255);
+                doc.text("Latihan Ujian Bahasa Indonesia Kelas 8", 20, 32);
+
+                doc.setFont("helvetica", "normal");
+                doc.setFontSize(10);
+                doc.setTextColor(203, 213, 225);
+                doc.text("Penyusun: ", 20, 42);
+                doc.setFont("helvetica", "bold");
+                doc.setTextColor(252, 211, 77);
+                doc.text("Muhammad Naufal", 40, 42);
+
+                doc.setFillColor(255, 255, 255);
+                doc.setDrawColor(203, 213, 225);
+                doc.roundedRect(20, 70, 170, 56, 3, 3, 'FD');
+
+                doc.setFillColor(11, 25, 30);
+                doc.roundedRect(142, 76, 42, 44, 3, 3, 'F');
+                doc.setFont("helvetica", "bold");
+                doc.setFontSize(8);
+                doc.setTextColor(148, 163, 184);
+                doc.text("NILAI AKHIR", 163, 84, { align: "center" });
+                doc.setFontSize(16);
+                doc.setTextColor(94, 234, 212);
+                doc.text(String(finalScore), 163, 102, { align: "center" });
+                doc.setFontSize(8);
+                doc.setTextColor(203, 213, 225);
+                doc.text("Format Nilai / Murni", 163, 112, { align: "center" });
+
+                const bioRows = [
+                    ["Nama Lengkap", `: ${studentInfo.nama}`],
+                    ["Kelas / No. Absen", `: ${studentInfo.kelas} / Absen ${studentInfo.absen}`],
+                    ["Asal Sekolah", `: ${studentInfo.sekolah}`],
+                    ["Tanggal & Waktu", `: ${tanggalWaktu}`]
+                ];
+
+                let bioY = 80;
+                bioRows.forEach(([label, val]) => {
+                    doc.setFont("helvetica", "normal");
+                    doc.setFontSize(9.5);
+                    doc.setTextColor(100, 116, 139);
+                    doc.text(label, 26, bioY);
+                    doc.setFont("helvetica", "bold");
+                    doc.setTextColor(15, 23, 42);
+                    doc.text(val, 60, bioY);
+                    bioY += 10;
+                });
+
+                doc.setFillColor(240, 253, 250);
+                doc.roundedRect(20, 134, 53, 22, 2.5, 2.5, 'FD');
+                doc.setFont("helvetica", "bold");
+                doc.setFontSize(8.5);
+                doc.setTextColor(17, 94, 89);
+                doc.text("Jawaban Benar", 46.5, 142, { align: "center" });
+                doc.setFontSize(13);
+                doc.text(benarText, 46.5, 151, { align: "center" });
+
+                doc.setFillColor(255, 241, 242);
+                doc.roundedRect(78.5, 134, 53, 22, 2.5, 2.5, 'FD');
+                doc.setFontSize(8.5);
+                doc.setTextColor(159, 18, 57);
+                doc.text("Jawaban Salah", 105, 142, { align: "center" });
+                doc.setFontSize(13);
+                doc.text(salahText, 105, 151, { align: "center" });
+
+                doc.setFillColor(255, 251, 235);
+                doc.roundedRect(137, 134, 53, 22, 2.5, 2.5, 'FD');
+                doc.setFontSize(8.5);
+                doc.setTextColor(146, 64, 14);
+                doc.text("Skor Murni", 163.5, 142, { align: "center" });
+                doc.setFontSize(13);
+                doc.text(murniText, 163.5, 151, { align: "center" });
+
+                if (cheatCount > 0) {
+                    doc.setFillColor(255, 241, 242);
+                    doc.setDrawColor(225, 29, 72);
+                } else {
+                    doc.setFillColor(236, 253, 245);
+                    doc.setDrawColor(16, 185, 129);
+                }
+                doc.setLineWidth(0.6);
+                doc.roundedRect(20, 164, 170, 42, 3, 3, 'FD');
+                doc.setFont("helvetica", "bold");
+                doc.setFontSize(9);
+                doc.setTextColor(71, 85, 105);
+                doc.text("STATUS KEJUJURAN UJIAN:", 26, 173);
+
+                if (cheatCount > 0) {
+                    doc.setFontSize(10.5);
+                    doc.setTextColor(190, 18, 60);
+                    doc.text(`TERDETEKSI KECURANGAN (${cheatCount}x - PENALTI)`, 26, 181);
+                    doc.setFont("helvetica", "normal");
+                    doc.setFontSize(8.5);
+                    doc.text(`Pelanggaran: ${cheatReasons.join("; ")}`, 26, 189);
+                } else {
+                    doc.setFontSize(10.5);
+                    doc.setTextColor(4, 120, 87);
+                    doc.text("ANDA JUJUR (BERSIH DARI PELANGGARAN)", 26, 181);
+                    doc.setFont("helvetica", "normal");
+                    doc.setFontSize(8.5);
+                    doc.text("Peserta mengerjakan seluruh 50 soal secara mandiri dan jujur.", 26, 189);
+                }
+
+                doc.setFillColor(11, 25, 30);
+                doc.roundedRect(20, 212, 170, 36, 3, 3, 'F');
+                doc.setFont("helvetica", "bold");
+                doc.setFontSize(8.5);
+                doc.setTextColor(252, 211, 77);
+                doc.text("PESAN MOTIVASI BELAJAR", 28, 220);
+                doc.setFont("helvetica", "italic");
+                doc.setFontSize(9);
+                doc.setTextColor(241, 245, 249);
+                const motivationQuote = '"Teruslah membaca, berlatih, dan menjaga kejujuran dalam setiap proses belajarmu, karena karakter mulia jauh lebih berharga daripada sekadar angka!"';
+                doc.text(doc.splitTextToSize(motivationQuote, 156), 28, 228);
+
+                doc.setFont("helvetica", "normal");
+                doc.setFontSize(8);
+                doc.setTextColor(100, 116, 139);
+                doc.text("Dokumen resmi ini wajib dikirimkan ke Grup WhatsApp Kelas sebagai bukti pengerjaan.", 105, 272, { align: "center" });
+
+                doc.save(fileName);
+                showModal("success", "File PDF Berhasil Diunduh!", `Sertifikat (${fileName}) berhasil diunduh. Silakan kirimkan file ini ke Grup WhatsApp Kelas.`, `<button onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-teal-700 text-white font-bold text-sm cursor-pointer">Oke, Siap!</button>`);
+            } catch (err) {
+                showModal("warning", "Gagal Mengunduh PDF", "Gunakan tombol 'Salin Teks Laporan (WhatsApp)' sebagai alternatif bukti pengerjaan.", `<button onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-slate-900 text-white font-bold text-sm cursor-pointer">Tutup</button>`);
+            }
+        }
+
+        function showModal(type, title, message, actionsHtml) {
+            const modal = document.getElementById("custom-modal");
+            const iconBox = document.getElementById("modal-icon");
+            document.getElementById("modal-title").textContent = title;
+            document.getElementById("modal-message").textContent = message;
+            document.getElementById("modal-actions").innerHTML = actionsHtml;
+            if (type === "warning") {
+                iconBox.className = "w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-4";
+                iconBox.innerHTML = `<i data-lucide="alert-triangle" class="w-6 h-6"></i>`;
+            } else if (type === "success") {
+                iconBox.className = "w-12 h-12 rounded-full bg-teal-100 text-teal-700 flex items-center justify-center mx-auto mb-4";
+                iconBox.innerHTML = `<i data-lucide="check-circle-2" class="w-6 h-6"></i>`;
+            } else {
+                iconBox.className = "w-12 h-12 rounded-full bg-slate-100 text-slate-700 flex items-center justify-center mx-auto mb-4";
+                iconBox.innerHTML = `<i data-lucide="info" class="w-6 h-6"></i>`;
+            }
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            if (window.lucide) { lucide.createIcons(); }
+        }
+
+        function closeModal() {
+            const modal = document.getElementById("custom-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+    </script>
+</body>
+</html>
+
+```
